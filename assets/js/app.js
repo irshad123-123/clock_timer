@@ -7,9 +7,18 @@ const timerClock = ()=>{
     // cl(d);
     let hr = d.getHours()
     // cl(hr)
-    if(hr<10){
-        hr = `0${hr}`
+    let session = hr >= 12 ? 'PM' : 'AM';
+
+    if(hr>12){
+        hr = hr - 12
     }
+    
+    if(hr<10){
+        hr = `0`+ hr
+    }else{
+        hr = hr.toString()
+    }
+
     let min = d.getMinutes()
     // cl(min)
     if(min<10){
@@ -21,11 +30,7 @@ const timerClock = ()=>{
         sec = `0${sec}`
     }
 
-    let session = hr >= 12 ? 'PM' : 'AM';
 
-    if(hr>12){
-        hr = hr - 12
-    }
 
     let result = `${hr}:${min}:${sec} ${session}`
     // cl(result)
